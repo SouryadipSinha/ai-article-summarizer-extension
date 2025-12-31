@@ -2,63 +2,76 @@
 <html>
   <head>
     <title>AI Summary</title>
+
     <style>
       body {
-        font-family: Arial, sans-serif;
-        min-width: 500px;
-        min-height: 300px;
-        padding: 15px;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        min-width: 520px;
+        min-height: 320px;
+        padding: 18px;
+        background-color: #f9fafb;
+        color: #1f2937;
       }
 
       h2 {
-        color: #333;
-        margin-bottom: 15px;
+        margin-bottom: 18px;
+        font-size: 20px;
+        font-weight: 600;
+        color: #111827;
       }
 
       .options {
         display: flex;
-        gap: 10px;
-        margin-bottom: 15px;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+
+      select {
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+        font-size: 14px;
+        background-color: #ffffff;
       }
 
       button {
-        padding: 8px 15px;
-        background-color: #4285f4;
-        color: white;
+        padding: 8px 16px;
+        background-color: #4f46e5;
+        color: #ffffff;
         border: none;
-        border-radius: 4px;
+        border-radius: 6px;
         cursor: pointer;
-        font-weight: bold;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
       }
 
       button:hover {
-        background-color: #3367d6;
+        background-color: #4338ca;
       }
 
       #copy-btn {
-        background-color: #34a853;
+        background-color: #059669;
       }
 
       #copy-btn:hover {
-        background-color: #2e8b57;
-      }
-
-      #summary-type {
-        padding: 8px;
-        border-radius: 4px;
-        border: 1px solid #ddd;
+        background-color: #047857;
       }
 
       #result {
-        margin-top: 15px;
-        padding: 15px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        min-height: 150px;
-        max-height: 400px;
+        margin-top: 14px;
+        padding: 14px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        min-height: 160px;
+        max-height: 420px;
         overflow-y: auto;
+        background-color: #ffffff;
         white-space: pre-wrap;
-        line-height: 1.5;
+        line-height: 1.6;
+        font-size: 14px;
       }
 
       #result ul {
@@ -66,35 +79,37 @@
       }
 
       #result li {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
 
+      /* Loading animation */
       .loading {
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 150px;
+        height: 160px;
       }
 
       .loader {
-        border: 4px solid #f3f3f3;
-        border-top: 4px solid #3498db;
+        width: 32px;
+        height: 32px;
+        border: 4px solid #e5e7eb;
+        border-top: 4px solid #4f46e5;
         border-radius: 50%;
-        width: 30px;
-        height: 30px;
-        animation: spin 1s linear infinite;
+        animation: spin 0.9s linear infinite;
       }
 
       @keyframes spin {
-        0% {
+        from {
           transform: rotate(0deg);
         }
-        100% {
+        to {
           transform: rotate(360deg);
         }
       }
     </style>
   </head>
+
   <body>
     <h2>AI Summary</h2>
 
@@ -104,16 +119,15 @@
         <option value="detailed">Detailed Summary</option>
         <option value="bullets">Bullet Points</option>
       </select>
-      <button id="summarize">Summarize This Page</button>
-      <button id="copy-btn">Copy Summary</button>
+
+      <button id="summarize">Summarize Page</button>
+      <button id="copy-btn">Copy</button>
     </div>
 
     <div id="result">
-      Select a summary type and click 'Summarize This Page' to generate a
-      summary.
+      Choose a summary type and click Summarize Page to generate an AI summary.
     </div>
 
-    <script src="config.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>
